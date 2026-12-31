@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Task Management Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="orb orb-three"></div>
+
+  <!-- LOGIN PAGE -->
+  <section class="auth-card" id="loginPage">
+    <div class="brand">✦ TaskFlow</div>
+    <div class="welcome">👋</div>
+    <h1>Welcome Back!</h1>
+    <p class="muted">Your productivity journey starts here.</p>
+
+    <form id="loginForm">
+      <label>Username</label>
+      <input id="loginUsername" placeholder="Honeyy" required>
+
+      <label>Password</label>
+      <input id="loginPassword" type="password"
+             placeholder="1234" required>
+
+      <button class="main-btn" type="submit">Login →</button>
+    </form>
+
+    <p class="switch">
+      New here? <a href="#" id="openRegister">Create Account</a>
+    </p>
+    <p class="message" id="loginMessage"></p>
+  </section>
+
+  <!-- REGISTER PAGE -->
+  <section class="auth-card hidden" id="registerPage">
+    <div class="brand">✦ TaskFlow</div>
+    <div class="welcome">🚀</div>
+    <h1>Create Account</h1>
+    <p class="muted">Start organizing your day!</p>
+
+    <form id="registerForm">
+      <label>Username</label>
+      <input id="registerUsername" placeholder="Choose username" required>
+
+      <label>Password</label>
+      <input id="registerPassword" type="password"
+             minlength="6" placeholder="Minimum 6 characters" required>
+
+      <button class="main-btn" type="submit">Register Now →</button>
+    </form>
+
+    <p class="switch">
+      Already have an account? <a href="#" id="openLogin">Login</a>
+    </p>
+    <p class="message" id="registerMessage"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+      <div class="brand light">✦ TaskFlow</div>
+      <p class="menu-label">WORKSPACE</p>
+      <div class="nav-item active">▦ Dashboard</div>
+      <div class="nav-item">✓ My Tasks</div>
+      <div class="nav-item">◷ Productivity</div>
+
+      <div class="sidebar-bottom">
+        <div class="rocket">🚀</div>
+        <h3>Keep Going!</h3>
+        <p>Every small task brings you closer to success.</p>
+        <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Hello, <span id="welcomeName">User</span> 👋</h1>
+          <p class="muted">Let's make today productive!</p>
+        </div>
+        <div class="user-chip">👤 <span id="profileName"></span></div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p>WELCOME TO YOUR DASHBOARD</p>
+          <h2>Plan it. Do it. Achieve it. ✨</h2>
+          <p>Organize your tasks and make every day count.</p>
+        </div>
+        <div class="hero-emoji">🌟</div>
+      </section>
+
+      <h2 class="section-heading">Your Overview</h2>
+
+      <section class="stats">
+        <article class="stat-card violet">
+          <span>📋 Total Tasks</span>
+          <h2 id="totalCount">0</h2>
+          <small>All your activities</small>
+        </article>
+
+        <article class="stat-card orange">
+          <span>⏳ Pending</span>
+          <h2 id="pendingCount">0</h2>
+          <small>Waiting to start</small>
+        </article>
+
+        <article class="stat-card blue">
+          <span>⚡ In Progress</span>
+          <h2 id="progressCount">0</h2>
+          <small>Keep working</small>
+        </article>
+
+        <article class="stat-card green">
+          <span>🏆 Completed</span>
+          <h2 id="completedCount">0</h2>
+          <small>Great job!</small>
+        </article>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-heading">
+          <h3>Overall Progress</h3>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+        <p class="muted">Keep completing your tasks!</p>
+      </section>
+
+      <section class="task-header">
+        <div>
+          <h2 class="section-heading">My Tasks</h2>
+          <p class="muted">Manage your daily activities.</p>
+        </div>
+        <button class="main-btn" id="addTaskBtn">+ Add New Task</button>
+      </section>
+
+      <div class="filters">
+        <input id="searchInput" placeholder="🔍 Search tasks...">
+        <select id="filterStatus">
+          <option value="All">All Tasks</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <section id="taskList" class="task-grid"></section>
+
+      <footer>© 2026 TaskFlow | Designed for Productivity 💜</footer>
+    </section>
+  </main>
+
+  <!-- TASK POPUP -->
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal">×</button>
+      <h2 id="modalHeading">Create New Task</h2>
+      <p class="muted">Add your task details below.</p>
+
+      <form id="taskForm">
+        <label>Task Title</label>
+        <input id="taskTitle" placeholder="Enter task title" required>
+
+        <label>Description</label>
+        <textarea id="taskDescription"
+                  placeholder="Write a short description"></textarea>
+
+        <label>Due Date</label>
+        <input type="date" id="taskDate" required>
+
+        <label>Priority</label>
+        <select id="taskPriority">
+          <option>Medium</option>
+          <option>High</option>
+          <option>Low</option>
+        </select>
+
+        <label>Status</label>
+        <select id="taskStatus">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+        </select>
+
+        <button class="main-btn save-btn" type="submit">
+          Save Task ✓
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
